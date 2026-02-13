@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给你的信</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0f1220;
+    font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
+    color:white;
+}
+
+/* 点击页 */
+.cover{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+/* 信件页 */
+.letter{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow-y:auto;
+    padding:60px 28px;
+    box-sizing:border-box;
+    line-height:1.9;
+    font-size:16px;
+    background:#11162a;
+    white-space:pre-wrap;
+}
+
+/* 结局 */
+.ending{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+    box-sizing:border-box;
+    opacity:0;
+    transition:2s;
+    white-space:pre-wrap;
+    pointer-events:none;
+}
+
+/* 爱心 */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff5e78;
+    font-size:16px;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:0;}
+    to{transform:translateY(-110vh);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+    💌 点击打开
+</div>
+
+<div class="letter" id="letter"></div>
+
+<div class="ending" id="ending"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    var content = `亲爱的：
+
+窗外起风了。
+
+其实我们隔得不算太远，
+看的也是同一个月亮。
+
+以前觉得分别没什么，
+现在才知道，
+是想给你一个拥抱却只能隔着屏幕。
+
+可也是这样的距离，
+让我一遍遍确认——
+
+我想和你在一起。
+
+想和你一起逛超市。
+想和你分一条毯子看电影。
+想醒来第一眼就看到你。
+
+而我最想讲的故事，
+是我们终于不用再写信的那一天。
+
+到那时，
+这些话，
+我当面说给你听。 ❤️`;
+
+    var endingText = `如果有一天，
+
+我们醒来时不再隔着电话。
+
+阳光落在同一张餐桌上。
+
+那一天，
+
+我们终于不用再写信了。
+
+因为你就在我身边。
+
+而此刻所有的等待——
+
+都值得。 ❤️`;
+
+    var i = 0;
+    var letter = document.getElementById("letter");
+    var cover = document.getElementById("cover");
+    var ending = document.getElementById("ending");
+
+    cover.addEventListener("click", function(){
+        cover.style.display="none";
+        letter.style.display="block";
+        typeWriter();
+    });
+
+    function typeWriter(){
+        if(i < content.length){
+            letter.innerHTML += content.charAt(i);
+            i++;
+            letter.scrollTop = letter.scrollHeight;
+            setTimeout(typeWriter,30);
+        }else{
+            setTimeout(showEnding,2000);
+        }
+    }
+
+    function showEnding(){
+        ending.style.opacity = "1";
+        ending.innerHTML = endingText;
+    }
+
+    /* 爱心 */
+    setInterval(function(){
+        var heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        document.body.appendChild(heart);
+        setTimeout(function(){heart.remove();},6000);
+    },2000);
+
+});
+</script>
+
+</body>
+</html>
